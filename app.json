@@ -1,0 +1,141 @@
+{
+  "expo": {
+    "name": "Plates",
+    "slug": "plates-app",
+    "version": "1.1.2",
+    "orientation": "portrait",
+    "icon": "./assets/platesss.jpg",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/2.png",
+      "resizeMode": "cover",
+      "backgroundColor": "#000000"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "icon": "./assets/platesss.jpg",
+      "splash": {
+        "image": "./assets/2.png",
+        "resizeMode": "cover",
+        "backgroundColor": "#000000"
+      },
+      "supportsTablet": false,
+      "appleTeamId": "6TNGS7897R",
+      "bundleIdentifier": "com.digaifounder.plates",
+      "buildNumber": "32",
+      "entitlements": {
+        "com.apple.developer.applesignin": ["Default"],
+        "com.apple.security.application-groups": ["group.com.digaifounder.plates"],
+        "com.apple.developer.healthkit": true,
+        "com.apple.developer.healthkit.access": ["health-records"]
+      },
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSCameraUsageDescription": "This app needs access to your camera to take photos for workout posts.",
+        "NSPhotoLibraryUsageDescription": "This app needs access to your photo library to select images for workout posts.",
+        "NSPhotoLibraryAddUsageDescription": "This app needs permission to save photos to your library.",
+        "NSUserNotificationsUsageDescription": "This app uses notifications to remind you to log your meals and workouts.",
+        "NSHealthShareUsageDescription": "This app needs access to your health data to track your daily steps and activity.",
+        "NSHealthUpdateUsageDescription": "This app needs access to update your health data to track your fitness progress.",
+        "CFBundleURLTypes": [
+          {
+            "CFBundleURLSchemes": ["plates"],
+            "CFBundleURLName": "com.digaifounder.plates"
+          }
+        ],
+        "UIApplicationShortcutItems": [
+          {
+            "UIApplicationShortcutItemType": "com.digaifounder.plates.feedback",
+            "UIApplicationShortcutItemTitle": "Deleting? Tell us why",
+            "UIApplicationShortcutItemSubtitle": "Share your feedback",
+            "UIApplicationShortcutItemIconType": "UIApplicationShortcutIconTypeCompose"
+          }
+        ]
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/platesss.jpg",
+        "backgroundColor": "#111827"
+      },
+      "edgeToEdgeEnabled": true,
+      "package": "com.digaifounder.plates",
+      "versionCode": 10,
+      "compileSdkVersion": 34,
+      "targetSdkVersion": 34,
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.VIBRATE"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "@bacons/apple-targets",
+      "expo-dev-client",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/platesss.jpg",
+          "color": "#111827",
+          "sounds": []
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "This app needs access to location to provide location-based fitness tracking and analytics."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow $(PRODUCT_NAME) to access your camera for food logging features."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow $(PRODUCT_NAME) to access your photos to select workout images.",
+          "cameraPermission": "Allow $(PRODUCT_NAME) to access your camera to take workout photos."
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Allow $(PRODUCT_NAME) to access your photos to select workout images.",
+          "savePhotosPermission": "Allow $(PRODUCT_NAME) to save photos to your library.",
+          "isAccessMediaLocationEnabled": true
+        }
+      ],
+      "expo-secure-store",
+      [
+        "expo-apple-authentication",
+        {
+          "appleSignInScope": ["name", "email"]
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "543c1703-47d5-4fe0-8b8e-449a25f8335e"
+      },
+      "openaiApiKey": "",
+      "googlePlacesApiKey": ""
+    },
+    "owner": "digaifounder"
+  }
+}

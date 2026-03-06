@@ -1,0 +1,18 @@
+{
+  "name": "expo-widget-data",
+  "version": "1.0.0",
+  "description": "Native module for syncing data to iOS widgets via UserDefaults",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "expo",
+    "widget",
+    "ios",
+    "userdefaults"
+  ],
+  "author": "",
+  "license": "MIT"
+}
+
