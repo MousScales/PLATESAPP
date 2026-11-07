@@ -187,7 +187,7 @@ export default function FoodShareScreen({ navigation, route }) {
       if (!hasPermission) return;
 
       const result = await ImagePicker.launchCameraAsync({
-        mediaTypes: ImagePicker.MediaTypeOptions.Images,
+        mediaTypes: 'Images',
         allowsEditing: true,
         aspect: [4, 3],
         quality: 0.8,
@@ -241,7 +241,7 @@ export default function FoodShareScreen({ navigation, route }) {
       console.log('Attempting to launch image library directly...');
       
       const result = await ImagePicker.launchImageLibraryAsync({
-        mediaTypes: ImagePicker.MediaTypeOptions.Images,
+        mediaTypes: 'Images',
         allowsEditing: false,
         quality: 0.8,
         exif: false,
@@ -302,14 +302,6 @@ export default function FoodShareScreen({ navigation, route }) {
       Alert.alert('Error', 'Invalid image selected. Please try again.');
       return false;
     }
-  };
-
-  // Debug function to test image picker availability
-  const testImagePicker = () => {
-    console.log('Testing ImagePicker availability...');
-    console.log('ImagePicker object:', ImagePicker);
-    console.log('launchImageLibraryAsync:', ImagePicker.launchImageLibraryAsync);
-    console.log('MediaTypeOptions:', ImagePicker.MediaTypeOptions);
   };
 
   // Alternative library function with minimal configuration

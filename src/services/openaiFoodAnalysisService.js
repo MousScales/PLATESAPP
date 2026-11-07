@@ -94,6 +94,113 @@ class OpenAIFoodAnalysisService {
   }
 
   /**
+   * Generate a step-by-step recipe (and variants) from a food image
+   * @param {string} imageUri - URI of the image to analyze
+   * @param {'balanced'|'high_protein'|'high_calorie'} variant - Desired recipe style
+   * @returns {Promise<Object>} Recipe result with ingredients, steps, and optional macros
+   */
+  static async generateRecipeFromImage(imageUri, variant = 'balanced') {
+    try {
+      console.log('🍽️ Starting OpenAI recipe generation for:', { imageUri, variant });
+
+      const base64Image = await this.convertImageToBase64(imageUri);
+
+      // Map variant to human-friendly instructions
+      let variantInstructions = 'Create a realistic, balanced version of this recipe.';
+      if (variant === 'high_protein') {
+        variantInstructions = 'Modify the recipe to create a HIGH PROTEIN version that significantly increases protein while keeping calories reasonable.';
+      } else if (variant === 'high_calorie') {
+        variantInstructions = 'Modify the recipe to create a HIGH CALORIE, high-energy version suitable for bulking.';
+      }
+
+      const payload = {
+        model: 'gpt-4o',
+        messages: [
+          {
+            role: 'user',
+            content: [
+              {
+                type: 'text',
+                text: `You are helping a fitness and nutrition app user.
+
+Look at this food image and:
+1) Identify the most likely dish.
+2) Infer a realistic ingredient list with approximate quantities.
+3) Generate clear, numbered step-by-step cooking instructions.
+4) Estimate rough macros for one serving (calories, protein, carbs, fat).
+5) Apply this style: ${variantInstructions}
+
+Very important:
+- Respond with ONLY a single JSON object, no commentary.
+- Use this exact structure:
+{
+  "dish_name": "string",
+  "style": "${variant}",
+  "description": "short one-line description of the dish and this variant",
+  "ingredients": [
+    "quantity + ingredient, e.g. '150g chicken breast'",
+    "..."
+  ],
+  "steps": [
+    "Step 1...",
+    "Step 2...",
+    "..."
+  ],
+  "macros_per_serving": {
+    "calories": number,
+    "protein": number,
+    "carbs": number,
+    "fat": number
+  },
+  "servings": number,
+  "notes": "any helpful cooking tips or substitutions"
+}
+`
+              },
+              {
+                type: 'image_url',
+                image_url: {
+                  url: `data:image/jpeg;base64,${base64Image}`,
+                },
+              },
+            ],
+          },
+        ],
+        max_tokens: 1200,
+        temperature: 0.7,
+      };
+
+      const response = await fetch(OPENAI_API_URL, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${OPENAI_API_KEY}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(`OpenAI API error (recipe): ${errorData.error?.message || 'Unknown error'}`);
+      }
+
+      const data = await response.json();
+      const content = data.choices[0]?.message?.content;
+
+      if (!content) {
+        throw new Error('No recipe result received from OpenAI');
+      }
+
+      const recipe = this.parseRecipeResult(content, variant);
+      console.log('✅ OpenAI recipe generation completed');
+      return recipe;
+    } catch (error) {
+      console.error('❌ OpenAI recipe generation failed:', error);
+      throw new Error(`Recipe generation failed: ${error.message}`);
+    }
+  }
+
+  /**
    * Convert image URI to base64 string
    * @param {string} imageUri - URI of the image
    * @returns {Promise<string>} Base64 encoded image
@@ -155,6 +262,54 @@ class OpenAIFoodAnalysisService {
       console.error('Error parsing analysis result:', error);
       return this.fallbackParse(analysisText);
     }
+  }
+
+  /**
+   * Parse a recipe-style response from OpenAI into a stable object
+   * @param {string} text - Raw response from OpenAI
+   * @param {'balanced'|'high_protein'|'high_calorie'} fallbackVariant
+   * @returns {Object} Parsed recipe
+   */
+  static parseRecipeResult(text, fallbackVariant = 'balanced') {
+    try {
+      const jsonMatch = text.match(/\{[\s\S]*\}/);
+      if (jsonMatch) {
+        const jsonStr = jsonMatch[0];
+        const parsed = JSON.parse(jsonStr);
+
+        return {
+          dish_name: parsed.dish_name || 'Generated Recipe',
+          style: parsed.style || fallbackVariant,
+          description: parsed.description || '',
+          ingredients: Array.isArray(parsed.ingredients) ? parsed.ingredients : [],
+          steps: Array.isArray(parsed.steps) ? parsed.steps : [],
+          macros_per_serving: {
+            calories: parsed.macros_per_serving?.calories || 0,
+            protein: parsed.macros_per_serving?.protein || 0,
+            carbs: parsed.macros_per_serving?.carbs || 0,
+            fat: parsed.macros_per_serving?.fat || 0,
+          },
+          servings: parsed.servings || 1,
+          notes: parsed.notes || '',
+          raw: text,
+        };
+      }
+    } catch (error) {
+      console.error('Error parsing recipe result:', error);
+    }
+
+    // Fallback minimal structure if parsing fails
+    return {
+      dish_name: 'Generated Recipe',
+      style: fallbackVariant,
+      description: '',
+      ingredients: [],
+      steps: [],
+      macros_per_serving: { calories: 0, protein: 0, carbs: 0, fat: 0 },
+      servings: 1,
+      notes: '',
+      raw: text,
+    };
   }
 
   /**

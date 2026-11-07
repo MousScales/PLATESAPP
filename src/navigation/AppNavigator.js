@@ -56,6 +56,8 @@ import OnboardingScreen from '../screens/OnboardingScreen';
 import OnboardingGoalsScreen from '../screens/OnboardingGoalsScreen';
 import GymFinderScreen from '../screens/GymFinderScreen';
 import GroceryFinderScreen from '../screens/GroceryFinderScreen';
+import RecipeFromPhotoScreen from '../screens/RecipeFromPhotoScreen';
+import RecipeCaptureScreen from '../screens/RecipeCaptureScreen';
 
 // Import images
 const dinImage = require('../../assets/din-removebg-preview.png');
@@ -208,6 +210,9 @@ function CustomTabBar({ state, descriptors, navigation, isGymMode, onGymModeTogg
           } else if (route.name === 'Feed') {
             iconName = isFocused ? (isGymMode ? 'grid' : 'grid') : (isGymMode ? 'grid-outline' : 'grid-outline');
             displayLabel = isGymMode ? 'Feed' : 'Feed';
+          } else if (route.name === 'Recipes') {
+            iconName = isFocused ? (isGymMode ? 'restaurant' : 'restaurant') : (isGymMode ? 'restaurant-outline' : 'restaurant-outline');
+            displayLabel = 'Recipes';
           } else if (route.name === 'Profile') {
             iconName = isFocused ? (isGymMode ? 'person' : 'person') : (isGymMode ? 'person-outline' : 'person-outline');
             displayLabel = isGymMode ? 'Profile' : 'Profile';
@@ -391,6 +396,13 @@ export function AppStackNavigator() {
       }}
     >
       <Stack.Screen name="MainTabs" component={MainTabNavigator} />
+        <Stack.Screen
+          name="RecipeCapture"
+          component={RecipeCaptureScreen}
+          options={{
+            headerShown: false,
+          }}
+        />
         <Stack.Screen 
           name="BarcodeScanner" 
           component={BarcodeScannerScreen}
@@ -828,6 +840,7 @@ function MainTabNavigator({ navigation }) {
       >
         <Tab.Screen name="Log" component={isGymMode ? RoutinesScreen : HomeScreen} />
         <Tab.Screen name="Feed" component={isGymMode ? WorkoutFeedScreen : AnalyticsScreen} />
+        <Tab.Screen name="Recipes" component={RecipeFromPhotoScreen} />
         <Tab.Screen name="Profile" component={isGymMode ? ProfileScreen : FoodProfileScreen} />
       </Tab.Navigator>
       

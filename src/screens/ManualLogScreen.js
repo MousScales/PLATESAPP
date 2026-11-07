@@ -328,7 +328,7 @@ export default function ManualLogScreen({ navigation, route }) {
       }
 
       const result = await ImagePicker.launchCameraAsync({
-        mediaTypes: ImagePicker.MediaTypeOptions.Images,
+        mediaTypes: 'Images',
         allowsEditing: true,
         aspect: [3, 4],
         quality: 0.8,

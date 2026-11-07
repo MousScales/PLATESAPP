@@ -488,7 +488,7 @@ export default function FoodDetailPopup({ visible, food, onClose, onEdit, onDele
       }
 
       const result = await ImagePicker.launchCameraAsync({
-        mediaTypes: ImagePicker.MediaTypeOptions.Images,
+        mediaTypes: 'Images',
         allowsEditing: true,
         aspect: [4, 3],
         quality: 0.8,

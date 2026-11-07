@@ -381,10 +381,24 @@ const LoginScreen = () => {
       }
       
     } catch (error) {
-      console.error('❌ Sign-in error:', error);
-      if (error.code !== 'ERR_REQUEST_CANCELED') {
-        Alert.alert('Sign In Error', 'Failed to sign in. Please try again.');
+      console.error('❌ Sign-in error (detailed):', {
+        message: error?.message,
+        code: error?.code,
+        domain: error?.domain,
+        userInfo: error?.userInfo,
+        raw: JSON.stringify(error, null, 2),
+      });
+
+      if (error?.code === 'ERR_REQUEST_CANCELED') {
+        // User canceled the Apple sign-in sheet; no alert needed
+        return;
       }
+
+      const friendlyMessage =
+        error?.message ||
+        'Failed to sign in. Please check your internet connection and try again.';
+
+      Alert.alert('Sign In Error', friendlyMessage);
     } finally {
       setIsLoading(false);
     }
