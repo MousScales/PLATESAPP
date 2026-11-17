@@ -1,157 +1,160 @@
-# Masjid App - React Native with Expo
+# Plates
 
-A beautiful and comprehensive Islamic app built with React Native and Expo, featuring prayer times, Qibla direction, Quran reading, and more.
+### Fitness Tracking, Data Analytics & Mobile Application Engineering
 
-## Features
+**React Native · JavaScript · Firebase · API Integration · Data Analytics · State Management**
 
-- 🕌 **Prayer Times** - Accurate prayer times based on location
-- 🧭 **Qibla Direction** - Find the direction of the Kaaba
-- 📖 **Quran** - Read and listen to the Holy Quran
-- 📚 **Hadith** - Access authentic Hadith collections
-- 📿 **Tasbih** - Digital Tasbih for Dhikr and counting
-- 💝 **Donations** - Support Islamic causes and charities
-- 👤 **Profile** - User profile and statistics
-- ⚙️ **Settings** - Customizable app settings
+Plates is a cross-platform fitness application designed to bring workout tracking, nutrition management, progress analytics, and social features into a unified mobile experience.
 
-## Tech Stack
+The project demonstrates the development of a data-driven application that integrates multiple external services, manages shared application state, and transforms user-generated fitness data into accessible insights.
 
-- **React Native** - Cross-platform mobile development
-- **Expo** - Development platform and tools
-- **React Navigation** - Navigation library
-- **Expo Linear Gradient** - Beautiful gradient backgrounds
-- **Expo Vector Icons** - Icon library
-- **React Native Vector Icons** - Additional icon support
+## Engineering Highlights
+
+### Data Management & Analytics
+
+- Implemented application workflows for recording and retrieving workout history, exercises, and nutrition entries.
+- Developed interfaces for visualizing fitness progress, training activity, and personal goals.
+- Integrated food database services to retrieve and present nutritional information.
+- Organized data across multiple application features, including workouts, nutrition, profiles, and analytics.
+
+**Relevant concepts:** Data Processing, Data Modeling, API Integration, Analytics, Data Visualization
+
+### Application Architecture & State Management
+
+- Built a modular React Native application using reusable components, screens, services, and shared context providers.
+- Organized application state across authentication, workout management, subscriptions, and user preferences.
+- Integrated navigation across interconnected fitness, nutrition, and social workflows.
+- Separated user interface components from service integrations and shared application logic.
+
+**Relevant concepts:** Software Architecture, Modular Design, State Management, Separation of Concerns
+
+### Backend & Systems Integration
+
+- Integrated Firebase services and Cloud Functions into the application.
+- Connected external nutrition data sources to application workflows.
+- Incorporated Apple HealthKit for native health-data integration.
+- Integrated RevenueCat for subscription management.
+- Used Expo native modules for camera access, notifications, and other device functionality.
+
+**Relevant concepts:** Backend Integration, Cloud Functions, Asynchronous Operations, Third-Party APIs, Native Modules
+
+## Core Features
+
+| Feature | Technical Focus |
+|---|---|
+| Workout Tracking | Structured exercise logging and history management |
+| Routine Builder | Workout configuration and reusable routines |
+| Nutrition Tracking | Food database integration and meal logging |
+| Progress Analytics | Historical data presentation and progress visualization |
+| Social Features | User profiles, workout sharing, and follower relationships |
+| Apple HealthKit | Native platform and health-data integration |
+| Subscription Management | RevenueCat SDK integration |
+| Notifications | Expo notifications and Firebase-related workflows |
+
+## Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Programming | JavaScript |
+| Frameworks | React Native, React, Expo SDK 54 |
+| Backend | Firebase, Firebase Cloud Functions |
+| Navigation | React Navigation |
+| State Management | React Context API |
+| External Integrations | Apple HealthKit, RevenueCat, Food Database APIs |
+| Native Capabilities | Expo Camera, Image Picker, Location, Notifications |
+| Build Tooling | Expo Application Services (EAS), npm |
+
+## Repository Architecture
+
+```text
+PlatesApp/
+├── App.js
+├── index.js
+├── src/
+│   ├── components/       # Reusable interface components
+│   ├── config/           # Application configuration
+│   ├── context/          # Shared state and providers
+│   ├── data/             # Application data resources
+│   ├── navigation/       # Navigation structure
+│   ├── screens/          # Application screens
+│   ├── services/         # External service integrations
+│   └── utils/            # Shared utilities
+├── functions/            # Firebase Cloud Functions
+├── package.json
+└── firebase.json
+```
+
+The codebase separates interface components, application state, navigation, and service integrations to support maintainable development.
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js (v16 or higher)
-- npm or yarn
-- Expo CLI (`npm install -g @expo/cli`)
-- Expo Go app on your mobile device (for testing)
+- Node.js and npm
+- Xcode for iOS native builds or Android Studio for Android native builds
+- Required Firebase and external API credentials
 
 ### Installation
 
-1. Clone the repository:
 ```bash
-git clone <repository-url>
-cd Masjidapp
-```
-
-2. Install dependencies:
-```bash
+git clone https://github.com/MousScales/PlatesApp.git
+cd PlatesApp
 npm install
 ```
 
-3. Start the development server:
+Review `.env.example` and the setup documentation before configuring external services.
+
+### Development
+
 ```bash
 npm start
 ```
 
-4. Run on specific platforms:
-```bash
-# For Android
-npm run android
+Run a native development build:
 
-# For iOS
+```bash
 npm run ios
-
-# For Web
-npm run web
+# or
+npm run android
 ```
 
-## Project Structure
+Native functionality such as HealthKit and RevenueCat may require a development build rather than Expo Go.
 
-```
-src/
-├── components/          # Reusable components
-├── navigation/          # Navigation configuration
-│   └── AppNavigator.js # Main navigation setup
-├── screens/            # App screens
-│   ├── HomeScreen.js   # Main home screen
-│   ├── ProfileScreen.js # User profile screen
-│   ├── SettingsScreen.js # Settings screen
-│   └── DetailsScreen.js # Feature details screen
-└── utils/              # Utility functions
-```
+### Build Commands
 
-## Available Scripts
+| Command | Description |
+|---|---|
+| `npm run build:dev` | EAS development build |
+| `npm run build:preview` | EAS preview build |
+| `npm run build:prod` | EAS production build |
 
-- `npm start` - Start the Expo development server
-- `npm run android` - Run on Android device/emulator
-- `npm run ios` - Run on iOS device/simulator
-- `npm run web` - Run in web browser
+## Technical Documentation
 
-## Features Overview
+- [Firebase Configuration](FIREBASE_SETUP.md)
+- [Food API Integration](API_SETUP_GUIDE.md)
+- [Build Instructions](BUILD_INSTRUCTIONS.md)
+- [Notification Deployment](DEPLOY_NOTIFICATION_FUNCTION.md)
 
-### Home Screen
-- Beautiful gradient header
-- Feature grid with Islamic app features
-- Quick action buttons
-- Modern card-based design
+## Engineering Focus
 
-### Profile Screen
-- User statistics and information
-- Profile options and settings
-- Activity tracking
+Plates demonstrates practical experience with several areas of software development relevant to data-intensive applications:
 
-### Settings Screen
-- General app settings
-- Prayer-specific settings
-- Privacy and security options
-- Toggle switches for quick settings
+- **Data-oriented programming:** Working with structured workout, nutrition, and user information.
+- **Application state management:** Coordinating data and behavior across multiple application features.
+- **API integration:** Connecting external services to application workflows.
+- **Software architecture:** Organizing reusable components and maintaining separation between application layers.
+- **Systems integration:** Combining cloud services, native device capabilities, and third-party SDKs.
 
-### Details Screen
-- Feature-specific information
-- Detailed feature descriptions
-- Action buttons
-- Statistics and ratings
+These engineering foundations are transferable to more computationally intensive systems, including financial technology and quantitative software development.
 
-## Customization
+## Author
 
-The app is designed to be easily customizable:
+**Moustapha Gueye**
 
-1. **Colors**: Update the color scheme in individual screen files
-2. **Icons**: Replace icons using the Ionicons library
-3. **Content**: Modify text and descriptions in screen files
-4. **Layout**: Adjust styles in the StyleSheet objects
+Computer & Data Science Student | Aspiring Quantitative Developer
 
-## Building for Production
-
-To build the app for production:
-
-1. **Android APK**:
-```bash
-expo build:android
-```
-
-2. **iOS IPA**:
-```bash
-expo build:ios
-```
-
-3. **Web**:
-```bash
-expo build:web
-```
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test thoroughly
-5. Submit a pull request
-
-## License
-
-This project is licensed under the MIT License.
-
-## Support
-
-For support and questions, please open an issue in the repository.
+[GitHub](https://github.com/MousScales) · [Portfolio](https://mousholdings.com)
 
 ---
 
-Made with ❤️ for the Muslim community
+*Built with an emphasis on data-driven functionality, modular software architecture, and practical systems integration.*
